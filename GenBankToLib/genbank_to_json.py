@@ -382,7 +382,7 @@ def create_feature_object(feature: SeqFeature, record: SeqRecord,
     
     # Extract locus (try multiple qualifier names)
     locus = None
-    for locus_key in ['locus_tag', 'protein_id', 'old_locus_tag']:
+    for locus_key in ['locus_tag', 'protein_id', 'old_locus_tag', 'ID']:
         if locus_key in qualifiers:
             locus = qualifiers[locus_key][0]
             break

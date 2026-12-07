@@ -92,8 +92,9 @@ def feature_id(seq, feat):
     :param feat: the feature
     :return: the id
     """
-
-    if 'protein_id' in feat.qualifiers:
+    if 'ID' in feat.qualifiers:
+        return "|".join(feat.qualifiers['ID']).replace(" ", "")
+    elif 'protein_id' in feat.qualifiers:
         return '|'.join(feat.qualifiers['protein_id'])
     elif 'locus_tag' in feat.qualifiers:
         return "|".join(feat.qualifiers['locus_tag'])
